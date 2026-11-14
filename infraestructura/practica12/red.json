@@ -1,0 +1,64 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Repositorio Escolar - red aislada de Practica 12",
+  "Parameters": {
+    "Project": {"Type": "String", "Default": "repositorio-escolar", "AllowedPattern": "[a-z0-9-]+"},
+    "Environment": {"Type": "String", "Default": "lab-p12", "AllowedPattern": "[a-z0-9-]+"},
+    "Team": {"Type": "String", "Default": "The Boys", "MinLength": 1},
+    "Revision": {"Type": "String", "Default": "v1", "AllowedPattern": "[a-z0-9-]+"},
+    "VpcCidr": {"Type": "String", "Default": "10.22.0.0/16"},
+    "SubnetACidr": {"Type": "String", "Default": "10.22.11.0/24"},
+    "SubnetBCidr": {"Type": "String", "Default": "10.22.12.0/24"},
+    "ZoneA": {"Type": "AWS::EC2::AvailabilityZone::Name"},
+    "ZoneB": {"Type": "AWS::EC2::AvailabilityZone::Name"}
+  },
+  "Rules": {
+    "DistinctZones": {"Assertions": [{"Assert": {"Fn::Not": [{"Fn::Equals": [{"Ref": "ZoneA"}, {"Ref": "ZoneB"}]}]}, "AssertDescription": "Las zonas de las dos subredes deben ser distintas."}]}
+  },
+  "Resources": {
+    "Network": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": {"Ref": "VpcCidr"}, "EnableDnsSupport": true, "EnableDnsHostnames": true,
+        "Tags": [
+          {"Key": "Name", "Value": {"Fn::Sub": "${Project}-${Environment}-vpc"}},
+          {"Key": "proyecto", "Value": {"Ref": "Project"}},
+          {"Key": "ambiente", "Value": {"Ref": "Environment"}},
+          {"Key": "equipo", "Value": {"Ref": "Team"}},
+          {"Key": "revision", "Value": {"Ref": "Revision"}}
+        ]
+      }
+    },
+    "SubnetA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {"Ref": "Network"}, "CidrBlock": {"Ref": "SubnetACidr"},
+        "AvailabilityZone": {"Ref": "ZoneA"}, "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {"Key": "Name", "Value": {"Fn::Sub": "${Project}-${Environment}-privada-a"}},
+          {"Key": "proyecto", "Value": {"Ref": "Project"}},
+          {"Key": "ambiente", "Value": {"Ref": "Environment"}},
+          {"Key": "equipo", "Value": {"Ref": "Team"}}
+        ]
+      }
+    },
+    "SubnetB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {"Ref": "Network"}, "CidrBlock": {"Ref": "SubnetBCidr"},
+        "AvailabilityZone": {"Ref": "ZoneB"}, "MapPublicIpOnLaunch": false,
+        "Tags": [
+          {"Key": "Name", "Value": {"Fn::Sub": "${Project}-${Environment}-privada-b"}},
+          {"Key": "proyecto", "Value": {"Ref": "Project"}},
+          {"Key": "ambiente", "Value": {"Ref": "Environment"}},
+          {"Key": "equipo", "Value": {"Ref": "Team"}}
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "VpcId": {"Value": {"Ref": "Network"}},
+    "SubnetAId": {"Value": {"Ref": "SubnetA"}},
+    "SubnetBId": {"Value": {"Ref": "SubnetB"}}
+  }
+}
