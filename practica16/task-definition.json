@@ -1,0 +1,17 @@
+{
+  "family":"repositorio-escolar-p11",
+  "networkMode":"awsvpc",
+  "requiresCompatibilities":["FARGATE"],
+  "cpu":"256",
+  "memory":"512",
+  "executionRoleArn":"arn:aws:iam::545863790342:role/RepositorioEscolarP11ExecutionRole",
+  "taskRoleArn":"arn:aws:iam::545863790342:role/RepositorioEscolarP11TaskRole",
+  "containerDefinitions":[{
+    "name":"repositorio-escolar",
+    "image":"REPLACED_BY_COMMIT",
+    "essential":true,
+    "portMappings":[{"containerPort":8080,"protocol":"tcp"}],
+    "environment":[{"name":"AWS_REGION","value":"us-east-1"},{"name":"TABLE_NAME","value":"repositorio-escolar-documentos-p07"},{"name":"REPOSITORY_DATA_DIR","value":"/tmp/p16-datos-ficticios"}],
+    "logConfiguration":{"logDriver":"awslogs","options":{"awslogs-group":"/ecs/repositorio-escolar-p11","awslogs-region":"us-east-1","awslogs-stream-prefix":"p16"}}
+  }]
+}

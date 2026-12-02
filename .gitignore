@@ -1,2 +1,25 @@
 __pycache__/
+.repository-data/
 *.py[cod]
+
+# Documentacion Markdown local (en cualquier carpeta)
+*.[mM][dD]
+
+# Entornos locales y secretos
+.venv/
+venv/
+.env
+.env.*
+.aws/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Frontend React: dependencias y compilacion local
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
