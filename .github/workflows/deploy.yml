@@ -40,11 +40,14 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Construir imagen con etiqueta del commit
         run: docker build --build-arg APP_COMMIT="$GITHUB_SHA" -t "$ECR_REGISTRY/$ECR_REPOSITORY:$GITHUB_SHA" .
+      - name: Comprobar identificadores OIDC sin mostrar el token
+        run: python practica16/identidad_oidc.py
       - name: Autenticar AWS mediante OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::545863790342:role/RepositorioEscolarP16GitHub
           aws-region: us-east-1
+          retry-max-attempts: 2
       - name: Publicar imagen en ECR privado
         run: |
           aws ecr get-login-password | docker login --username AWS --password-stdin "$ECR_REGISTRY"
