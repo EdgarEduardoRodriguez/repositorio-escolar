@@ -45,8 +45,7 @@ class AppTests(unittest.TestCase):
             self.assertEqual(self.client.get("/").status_code, 503)
 
     def test_health(self):
-        # P16: fallo intencional para demostrar que se bloquea el despliegue.
-        self.assertEqual(self.client.get("/health").json["status"], "FALLO_INTENCIONAL_P16")
+        self.assertEqual(self.client.get("/health").json["status"], "ok")
 
     def test_private_files_are_not_served(self):
         for path in ("/app.py", "/requirements.txt", "/Dockerfile", "/.git/config", "/.env", "/Paleta_Colores_Repositorio_Escolar.md", "/assets/../app.py", "/../app.py", "/tests/test_app.py", "/src/main.jsx", "/package.json", "/package-lock.json", "/node_modules/react/index.js", "/dist/index.html"):
